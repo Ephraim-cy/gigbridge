@@ -1,0 +1,36 @@
+.tarig-gallery{position:fixed;inset:0;z-index:99999;background:#2a2621;color:#f7f3ec;font-family:Inter,system-ui,sans-serif;overflow:hidden}
+.tarig-gallery *{box-sizing:border-box}
+.tarig-world{position:absolute;inset:0}
+.tarig-world-canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.tarig-world-canvas:active{cursor:grabbing}
+.tarig-gallery button{appearance:none;width:auto;min-height:44px;margin:0;padding:0 16px;border:1px solid #ffffff38;border-radius:8px;background:#17140fd9;color:#fff;font:600 13px/1.25 Inter,system-ui,sans-serif;cursor:pointer}
+.tarig-gallery button:hover{background:#3a3227}
+.tarig-gallery button:focus-visible{outline:2px solid #e8c877;outline-offset:2px}
+.tarig-hud{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px clamp(14px,3vw,36px) 36px;background:linear-gradient(#0f0d0acc,transparent);pointer-events:none}
+.tarig-hud button{pointer-events:auto;flex:none}
+.tarig-hud strong{display:block;font:400 clamp(20px,3vw,28px)/1.2 Georgia,serif}
+.tarig-hud small{display:block;margin-top:2px;font-size:12px;color:#ddd5c8}
+.tarig-hint{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 28px);margin:0;padding:8px 14px;border-radius:20px;background:#17140fbf;font-size:12px;line-height:1.5;text-align:center;pointer-events:none}
+.tarig-tour{position:absolute;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;gap:6px;width:max-content;max-width:calc(100% - 16px)}
+.tarig-gallery .tarig-tour button{flex:none;min-width:44px;height:52px;padding:0 10px;font-size:18px}
+.tarig-gallery .tarig-tour .tarig-title{flex:0 1 200px;width:200px;min-width:0;font-size:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tarig-title small{display:block;font-size:11px;font-weight:400;color:#cfc5b5}
+.tarig-detail{position:absolute;right:clamp(14px,3vw,36px);top:50%;transform:translateY(-50%);width:min(320px,calc(100% - 28px));max-height:calc(100% - 180px);overflow:auto;padding:24px;background:#17140ff2;border-radius:14px;box-shadow:0 24px 60px #0008;animation:tarig-in .35s ease-out}
+.tarig-detail h2{margin:0 40px 10px 0;color:#fff;font:400 28px/1.15 Georgia,serif}
+.tarig-detail p{margin:0 0 18px;color:#ded6c9;font-size:14px;line-height:1.65}
+.tarig-detail small{display:block;margin-top:12px;color:#aaa091;font-size:11px}
+.tarig-gallery .tarig-x{position:absolute;top:10px;right:10px;width:40px;min-height:40px;padding:0;font-size:20px}
+.tarig-gallery .tarig-view{width:100%;background:#d9b85e;border-color:#d9b85e;color:#17140f}
+.tarig-gallery .tarig-view:hover{background:#efd27f}
+.tarig-full{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:16px;background:#0b0a08f7;overflow:hidden;animation:tarig-in .3s ease-out}
+.tarig-full img{max-width:100%;max-height:calc(100% - 110px);object-fit:contain;cursor:zoom-in;transition:transform .35s ease;touch-action:none}
+.tarig-full img.zoomed{transform:scale(2.6);cursor:zoom-out}
+.tarig-full button,.tarig-full p{position:relative;z-index:1;margin:0;font-size:12px}
+@keyframes tarig-in{from{opacity:0}}
+@media(max-width:700px){
+ .tarig-hud small{font-size:11px}
+ .tarig-detail{top:auto;left:10px;right:10px;bottom:82px;transform:none;width:auto;max-height:36%;padding:16px}
+ .tarig-detail h2{font-size:22px}
+ .tarig-hint{bottom:84px}
+}
+@media(prefers-reduced-motion:reduce){.tarig-detail,.tarig-full{animation:none}.tarig-full img{transition:none}}
