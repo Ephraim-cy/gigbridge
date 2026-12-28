@@ -6,5 +6,6 @@ export const freelancers = [
   person('f4', 'Hailu Bekele', 'Video editor', 'Video editing', 4000, 'Hawassa', ['Reels', 'Ads', 'Documentary']),
   person('f5', 'Selam Tadesse', 'Graphic designer', 'Graphic design', 2500, 'Addis Ababa', ['Logos', 'Print', 'Packaging']),
   person('f6', 'Rahel Tesfaye', 'Social media', 'Social media', 3000, 'Addis Ababa', ['Content', 'Campaigns', 'Amharic copy']),
+  person('f7', 'Tarig Abdullah', 'Photographer & Video Editor', 'Photography', 0, 'Addis Ababa', ['Event photography', 'Portrait photography', 'Video editing']),
 ]
 export const requests = [{ id: 'r1', clientId: 'c1', clientName: 'Ephrem Tesfaye', freelancerId: 'f1', freelancerName: 'Sara Mekonnen', service: 'Graphic design', title: 'Brand identity design', details: 'Create a brand identity for a new business, including logo and brand guide.', budget: 5000, deadline: '2026-12-20', createdAt: '2026-12-01T09:00:00Z', status: 'Pending' }]

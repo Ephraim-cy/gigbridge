@@ -192,6 +192,9 @@ html:has(.landing){scroll-behavior:auto}
 .landing .mq span:after{content:'✳';margin-left:34px;color:#789384}
 .landing section.s{padding:clamp(64px,8vw,112px) 0}
 .landing .alt{background:#fff;border-color:#e4eae5}
+.landing section.s,.landing .stats{background:#061b15;color:#f5f2e9;border-color:#24473a;--ink:#f5f2e9;--muted:#aabbb1;--surface:#102e22;--line:#24473a}
+.landing .quote,.landing .tilt{background:#102e22;border-color:#24473a}
+.landing .head h2:before{color:#facc15}
 .landing .head{margin-bottom:38px}
 .landing .head h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.065em}
 .landing .head h2:before{content:'—';color:var(--primary);margin-right:12px}
@@ -255,3 +258,10 @@ html:has(.landing){scroll-behavior:auto}
 }
 @media(prefers-reduced-motion:reduce){.landing .studio,.landing .tilt,.landing .mq div{transition:none;animation:none}
 }
+
+/* GREEN-TEXT-FIX */
+.landing section.s .quote p,.landing section.s .quote .nm,.landing section.s .cta h2,.landing section.s .cta p{color:#f5f2e9;opacity:1}
+.landing section.s .cta.l{background:#102e22}
+.landing section.s .btn.s{color:#facc15;border-color:#facc15;background:transparent}
+.landing section.s .foot b,.landing .stats b{color:#facc15}
+.landing section.s .quote{background:#102e22;border-color:#24473a}

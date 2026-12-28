@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { getFreelancers } from '../../../services/freelancerService'
 import { cv, land, P } from './painters'
-import { mountStage, MODELS } from './studios'
+import CreativeCard from './CreativeCard'
+import { CREATIVES } from './creatives'
 
 export const JOIN = '/login?mode=up'
 const tilt = {
@@ -14,28 +15,11 @@ const tilt = {
   onPointerLeave(e) { e.currentTarget.style.setProperty('--ry', '0deg'); e.currentTarget.style.setProperty('--rx', '0deg') },
 }
 
-function Studio({ type, index }) {
-  const host = useRef(null)
-  const m = MODELS[type]
-  useEffect(() => {
-    const el = host.current
-    el.innerHTML = `<div class="tag">${m.tag}</div><div class="ctl"><label>Layers <input type="range" min="0" max="100" value="0" aria-label="Pull apart layers: ${m.tag}"></label><button class="zi" aria-label="Zoom in">+</button><button class="zo" aria-label="Zoom out">−</button></div>`
-    const stop = mountStage(type, el, index)
-    return () => { stop(); el.innerHTML = '' }
-  }, [type, index, m.tag])
-  return (
-    <article className="studio">
-      <div className="st" ref={host} />
-      <div className="info"><div><div className="nm">{m.w}</div><div className="sm">{m.by} · {m.cr} · {m.pr}</div></div><Link className="btn p" to={JOIN}>Hire {m.first}</Link></div>
-    </article>
-  )
-}
-
 export function Studios() {
   return (
-    <div className="studios" aria-label="Interactive 3D creative studios">
-      {['designer', 'photographer', 'video', 'web', 'social'].map((type, i) => <Studio key={type} type={type} index={i} />)}
-      <article className="studio cta6"><h3>Your work could be here</h3><p>Add your project and let clients turn it around in 3D before they book you.</p><Link className="btn" to={JOIN}>Get hired</Link></article>
+    <div className="studios" aria-label="Featured creatives">
+      {CREATIVES.map((person) => <CreativeCard key={person.first} person={person} />)}
+      <article className="studio cta6"><h3>Your work could be here</h3><p>Add your project and let clients discover your work before they book you.</p><Link className="btn" to={JOIN}>Get hired</Link></article>
     </div>
   )
 }

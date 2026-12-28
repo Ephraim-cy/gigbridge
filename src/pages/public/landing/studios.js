@@ -11,7 +11,7 @@ add(B(2.1,2.5,2.1),fc(G,pm(logo,512,600)),[0,0,0],[0,-.4,0]);add(B(2.14,.3,2.14)
 add(B(1.9,2.5,.06),fc(D,pm(logo,480,640)),[2.7,.3,-.5],[1.3,.2,-.7],[0,-.45,0]);
 add(B(1.8,1.05,.05),fc(W,pm(card,512,300)),[2.5,-1.3,.5],[1.1,-.5,.6],[0,-.45,0]);
 var cs=[G,Y,M,L];for(var i=0;i<4;i++)add(new T.SphereGeometry(.22,24,16),cs[i],[-2.3,1-i*.62,.2],[-1.3,0,.4]);}},
-photographer:{tag:'Photography',w:'Highland wedding series',by:'Dawit Kebede',cr:'Photographer',pr:'From 3,500 ETB',first:'Dawit',b:function(E){var add=E.add,pm=E.pm,fc=E.fc;
+photographer:{tag:'Photography · 3D portfolio',w:'Tarig Abdullah',by:'Photographer & video editor',cr:'1 year experience',pr:'Explore the virtual gallery',first:'Tarig',b:function(E){var add=E.add,pm=E.pm,fc=E.fc;
 for(var i=0;i<5;i++){var a=i*Math.PI*2/5;add(B(1.7,1.15,.07),fc(W,pm(land,480,320,i)),[Math.sin(a)*2.5,(i%2?.35:-.35),Math.cos(a)*2.5],[Math.sin(a)*1.1,(i%2?.3:-.3),Math.cos(a)*1.1],[0,a,0]);}
 add(B(1.5,.9,.8),D,[0,0,0],[0,0,-.4]);add(B(.6,.25,.5),K,[.4,.55,0],[0,.5,0]);add(C(.42,.5,.6),K,[0,0,.65],[0,0,.9],[R,0,0]);add(new T.TorusGeometry(.46,.06,16,48),Y,[0,0,.98],[0,0,1.6]);add(C(.3,.3,.04),L,[0,0,1],[0,0,2.2],[R,0,0]);}},
 video:{tag:'Video editing',w:'Product launch video',by:'Hailu Bekele',cr:'Video editor',pr:'From 4,000 ETB',first:'Hailu',b:function(E){var add=E.add,pm=E.pm,fc=E.fc;

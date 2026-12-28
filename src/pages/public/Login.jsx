@@ -18,7 +18,9 @@ export default function Login() {
     setErrors(next)
     if (Object.keys(next).length) return
     localStorage.setItem('gigbridge_role', role) // the password is never stored
-    navigate(role === 'client' ? '/client/home' : '/freelancer/projects')
+    const requestedNext = params.get('next')
+    const safeNext = requestedNext && requestedNext.startsWith('/') && !requestedNext.startsWith('//') ? requestedNext : ''
+    navigate(safeNext || (role === 'client' ? '/client/home' : '/freelancer/projects'))
   }
 
   const field = (id, label, type, placeholder) => (
