@@ -1,5 +1,5 @@
 # GigBridge
-React + Vite frontend prototype. Data stays in this browser (IndexedDB); login is demo only.
+React + Vite frontend prototype. Data stays in this browser (IndexedDB); accounts are saved in this browser only (demo, not secure for real users).
 
 Run: `npm install`, then `npm run dev`. Build: `npm run build`.
 
