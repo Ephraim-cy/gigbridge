@@ -3,11 +3,12 @@ let dbPromise
 const wrap = (req) => new Promise((ok, fail) => { req.onsuccess = () => ok(req.result); req.onerror = () => fail(req.error) })
 function open() {
   if (!dbPromise) {
-    const req = indexedDB.open('gigbridge', 1)
+    const req = indexedDB.open('gigbridge', 2)
     req.onupgradeneeded = () => {
       for (const [name, rows] of Object.entries({ freelancers, requests, notifications: [] })) {
-        const store = req.result.createObjectStore(name, { keyPath: 'id' })
-        rows.forEach((row) => store.add(row))
+        const isNew = !req.result.objectStoreNames.contains(name)
+        const store = isNew ? req.result.createObjectStore(name, { keyPath: 'id' }) : req.transaction.objectStore(name)
+        if (isNew || name === 'freelancers') rows.forEach((row) => store.put(row))
       }
     }
     dbPromise = wrap(req)
