@@ -1,0 +1,64 @@
+.landing .studio.tarig-portfolio-card{grid-column:1/-1;display:grid;flex-direction:initial;min-height:0;width:100%;max-width:100%}
+.tarig-portfolio-card{box-sizing:border-box;display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(22px,3.5vw,48px);align-items:center;min-height:420px;width:100%;padding:clamp(20px,3vw,38px);border:1px solid rgba(232,169,23,.28);border-radius:24px;background:radial-gradient(ellipse at 12% 15%,rgba(11,93,59,.38),transparent 46%),linear-gradient(135deg,#101b16,#07110d 72%);color:#f7f5ed;box-shadow:0 24px 70px rgba(0,0,0,.24);overflow:hidden}
+.tarig-portfolio-photo-wrap{position:relative;min-width:0;min-height:360px;height:100%;max-height:500px;overflow:hidden;border-radius:16px;background:#17241d;box-shadow:0 18px 45px #0005}
+.tarig-portfolio-photo{display:block;width:100%;height:100%;min-height:360px;max-height:500px;object-fit:cover;object-position:center 27%;filter:grayscale(100%);transition:filter .45s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.tarig-portfolio-card:hover .tarig-portfolio-photo{filter:grayscale(25%);transform:scale(1.025)}
+.tarig-photo-caption{position:absolute;left:16px;bottom:16px;max-width:calc(100% - 32px);padding:9px 12px;border:1px solid #ffffff45;background:#07110ddd;color:#f0d58d;font-size:9px;letter-spacing:.16em;line-height:1.4}
+.tarig-portfolio-copy{box-sizing:border-box;min-width:0;width:100%;max-width:680px;padding:12px 0}
+.tarig-portfolio-kicker{display:block;color:#e4bd61;font-size:9px;font-weight:800;letter-spacing:.2em;line-height:1.5}
+.tarig-portfolio-copy h2{margin:16px 0 8px;font:400 clamp(34px,4.5vw,62px)/1.04 Georgia,serif;letter-spacing:-.035em;overflow-wrap:anywhere}
+.tarig-portfolio-copy h2 em{color:#d9b85e;font-style:normal}
+.tarig-portfolio-copy h3{margin:10px 0 17px;color:#e8eee8;font-size:clamp(14px,1.5vw,18px);font-weight:600;line-height:1.4;letter-spacing:.015em;overflow-wrap:anywhere}
+.tarig-portfolio-intro{max-width:56ch;margin:0;color:#cbd4cc;font-size:14px;line-height:1.8;overflow-wrap:break-word}
+.tarig-portfolio-meta{display:flex;flex-wrap:wrap;gap:9px 18px;margin:20px 0;color:#e1d09c;font-size:9px;letter-spacing:.11em;line-height:1.5}
+.tarig-portfolio-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.tarig-explore-btn,.tarig-hire-btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:48px;max-width:100%;padding:0 18px;border-radius:6px;text-decoration:none;font:700 10px/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;white-space:normal;text-align:center;cursor:pointer;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.tarig-explore-btn{border:1px solid #d9b85e;background:#d9b85e;color:#111a13}
+.tarig-explore-btn:hover,.tarig-hire-btn:hover{transform:translateY(-2px)}
+.tarig-explore-btn:hover{background:#efd27f}
+.tarig-hire-btn{border:1px solid #ffffff50;background:transparent;color:#f7f5ed}
+.tarig-hire-btn:hover{border-color:#d9b85e;background:#d9b85e12}
+.tarig-portfolio-note{margin:14px 0 0;color:#a5b1a6;font-size:10px;line-height:1.6}
+@media(max-width:760px){
+ .landing .studio.tarig-portfolio-card{grid-template-columns:minmax(0,1fr)}
+ .tarig-portfolio-card{grid-template-columns:minmax(0,1fr);gap:20px;padding:16px;min-height:0}
+ .tarig-portfolio-photo-wrap{min-height:280px;max-height:420px}
+ .tarig-portfolio-photo{min-height:280px;max-height:420px;object-position:center 25%}
+ .tarig-portfolio-copy{padding:4px 2px 8px}
+ .tarig-portfolio-copy h2{font-size:clamp(38px,10vw,58px)}
+ .tarig-portfolio-intro{font-size:13px;line-height:1.75}
+ .tarig-portfolio-meta{margin:16px 0}
+ .tarig-portfolio-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .tarig-explore-btn,.tarig-hire-btn{width:100%;min-width:0;gap:7px;padding:0 10px;font-size:9px}
+}
+@media(max-width:380px){.tarig-portfolio-actions{grid-template-columns:1fr}.tarig-portfolio-photo-wrap,.tarig-portfolio-photo{min-height:250px}}
+@media(prefers-reduced-motion:reduce){.tarig-portfolio-photo,.tarig-explore-btn,.tarig-hire-btn{transition:none}}
+
+/* ONE-SLOT CARD: same footprint as the Sara card (about 608 x 500 on desktop). */
+.landing .studio.tarig-portfolio-card.tarig-portfolio-card,.tarig-portfolio-card.tarig-portfolio-card{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:stretch!important;grid-column:span 3!important;flex:0 1 609px!important;justify-self:start;width:100%!important;max-width:609px!important;min-width:0;height:auto;min-height:500px!important;gap:18px!important;padding:16px!important;border-radius:12px}
+.tarig-portfolio-card.tarig-portfolio-card *{box-sizing:border-box;min-width:0}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-photo-wrap{flex:1 1 200px;width:auto;max-width:none;height:auto;min-height:320px;max-height:none;position:relative}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-photo{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;object-position:center}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-copy{flex:1.3 1 280px;width:auto;max-width:none;align-self:center;padding:0;white-space:normal;text-align:left}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-kicker{font-size:10px;letter-spacing:.06em}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-copy h2{margin:8px 0 2px;font-size:34px;line-height:1.08}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-copy h3{margin:6px 0 10px;font-size:15px}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-intro{max-width:none;font-size:13px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-meta{margin:12px 0 0;gap:4px 14px;font-size:10px;letter-spacing:.06em}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-actions{display:grid;grid-template-columns:1fr;gap:8px;margin-top:14px}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-explore-btn,.tarig-portfolio-card.tarig-portfolio-card .tarig-hire-btn{width:100%;height:auto;min-height:44px;margin:0;padding:8px 12px;gap:8px;font-size:11px;letter-spacing:.04em}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-note{margin-top:10px;font-size:11px}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-copy h2{font-size:30px;overflow-wrap:normal}
+@media(max-width:900px){.landing .studio.tarig-portfolio-card.tarig-portfolio-card,.tarig-portfolio-card.tarig-portfolio-card{grid-column:1/-1!important;min-height:0!important}}
+
+/* Desktop: full view of the portrait, and the same height as the Sara card. */
+@media(min-width:1200px){
+.landing .studio.tarig-portfolio-card.tarig-portfolio-card,.tarig-portfolio-card.tarig-portfolio-card{flex-wrap:nowrap!important;height:500px!important;min-height:0!important;max-height:500px;gap:16px!important}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-photo-wrap{flex:0 0 300px;height:466px!important;min-height:0!important;max-height:466px!important;align-self:center}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-photo{object-position:73% center}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-copy{flex:1 1 0}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-copy h2{font-size:24px}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-intro{-webkit-line-clamp:6;line-height:1.55}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-actions{margin-top:12px}
+.tarig-portfolio-card.tarig-portfolio-card .tarig-portfolio-note{margin-top:8px;line-height:1.45}
+}

@@ -1,4 +1,8 @@
 // Canvas artwork for the landing page
+import * as THREE from 'three'
+
+/* ---------- painters (used by 3D textures and the project gallery) ---------- */
+var PAL=[['#0B3F35','#FACC15','#E8F2EE'],['#7C2D12','#FDBA74','#FFF7ED'],['#1E3A8A','#F9A8D4','#BFDBFE'],['#064E3B','#6EE7B7','#FEF3C7'],['#9A3412','#FDE68A','#FFEDD5']];
 function cv(w,h,f){var c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);return c;}
 function rr(x,a,b,w,h,r,fill){x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=fill;x.fill();}
 function land(x,w,h,i){
@@ -37,5 +41,14 @@ function ui(x,w,h){
  var cols=['#d9b36d','#dce4da','#355849'];for(var i=0;i<3;i++){rr(x,w*(.27+i*.22),h*.52,w*.18,h*.23,5,cols[i]);x.fillStyle='rgba(255,255,255,.6)';x.fillRect(w*(.29+i*.22),h*.78,w*.12,h*.018);}
  rr(x,w*.27,h*.87,w*.18,h*.055,3,'#0b3f35');x.fillStyle='#fff';x.font='600 '+h*.025+'px Inter';x.fillText('VIEW COLLECTION',w*.29,h*.908);
 }
-var P={logo:logo,social:social,frame:frame,ui:ui};
-export { cv, land, P }
+function card(x,w,h){
+ x.fillStyle='#0b3f35';x.fillRect(0,0,w,h);var g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#c9d9cf');g.addColorStop(1,'#7f9a8a');x.fillStyle=g;x.fillRect(w*.05,h*.07,w*.9,h*.86);
+ x.fillStyle='#173b2d';x.beginPath();x.arc(w*.5,h*.36,h*.17,0,Math.PI*2);x.fill();x.fillStyle='#d5a17a';x.beginPath();x.arc(w*.5,h*.34,h*.13,0,Math.PI*2);x.fill();
+ x.fillStyle='#173b2d';x.beginPath();x.moveTo(w*.25,h*.77);x.quadraticCurveTo(w*.5,h*.45,w*.75,h*.77);x.lineTo(w*.8,h*.88);x.lineTo(w*.2,h*.88);x.fill();
+ x.fillStyle='rgba(5,25,17,.76)';x.fillRect(w*.05,h*.68,w*.9,h*.25);x.fillStyle='#fff';x.font='700 '+h*.075+'px Inter';x.textAlign='left';x.fillText('CREATIVE PROFILE',w*.1,h*.79);x.fillStyle='#facc15';x.font='500 '+h*.045+'px Inter';x.fillText('PORTFOLIO / SELECTED WORK',w*.1,h*.86);
+}
+var P={logo:logo,social:social,frame:frame,ui:ui,card:card};
+function T2(c){var t=new THREE.CanvasTexture(c);t.anisotropy=4;return t;}
+
+function feed(x,w,h){x.fillStyle='#F5F7F4';x.fillRect(0,0,w,h);x.fillStyle='#064E3B';x.fillRect(0,0,w,h*.09);x.fillStyle='#FACC15';x.fillRect(w*.06,h*.03,w*.22,h*.03);for(var i=0;i<3;i++){x.save();x.translate(w*.06,h*.12+i*h*.29);land(x,w*.88,h*.26,i+1);x.restore();}}
+export { PAL, cv, rr, land, logo, social, frame, ui, card, P, T2, feed }
