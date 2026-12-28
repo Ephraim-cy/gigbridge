@@ -1,4 +1,5 @@
 import { Routes, Route } from 'react-router-dom'
+import RequireRole from './RequireRole'
 import AppLayout from '../layouts/AppLayout'
 import Landing from '../pages/public/Landing'
 import Login from '../pages/public/Login'
@@ -20,7 +21,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/" element={<Landing />} />
       <Route path="login" element={<Login />} />
-      <Route path="client" element={<AppLayout role="client" />}>
+      <Route path="client" element={<RequireRole role="client"><AppLayout role="client" /></RequireRole>}>
         <Route path="home" element={<ClientHome />} />
         <Route path="browse" element={<Browse />} />
         <Route path="freelancer/:id" element={<FreelancerProfile />} />
@@ -29,7 +30,7 @@ export default function AppRoutes() {
         <Route path="requests/:id" element={<ClientRequestDetails />} />
         <Route path="settings" element={<ClientSettings />} />
       </Route>
-      <Route path="freelancer" element={<AppLayout role="freelancer" />}>
+      <Route path="freelancer" element={<RequireRole role="freelancer"><AppLayout role="freelancer" /></RequireRole>}>
         <Route path="projects" element={<MyProjects />} />
         <Route path="projects/:id" element={<FreelancerRequestDetails />} />
         <Route path="profile" element={<MyProfile />} />

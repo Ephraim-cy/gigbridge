@@ -1,16 +1,63 @@
-.login{max-width:792px;margin:0 auto;padding:32px 20px}
-.login-sub{color:var(--text-2)}
-.login-grid{display:grid;grid-template-columns:357px 1fr;gap:25px;margin-top:40px}
-.login-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:24px 32px;display:grid;gap:12px}
-.login-card h2{font-size:16px}
-.login-card fieldset{border:0;padding:0;display:flex;gap:20px}.login-card legend{font-weight:700;margin-bottom:4px}
-.login-field{display:grid;gap:4px;font-weight:700}
-.login-field input{padding:8px 10px;border:1px solid transparent;border-radius:6px;background:var(--bg);font:inherit}
-.login-field input[aria-invalid=true]{border-color:#991B1B}.login-field span{color:#991B1B;font-weight:400}
-.login button{padding:8px;border-radius:4px;font:700 12px Inter,sans-serif;cursor:pointer}
-.login-main{background:var(--primary);color:var(--white);border:0}
-.login-alt{background:var(--white);color:var(--primary);border:1px solid var(--border-gray)}
-.login-or{text-align:center;color:var(--text-2)}
-.login-promo{background:var(--dark-green);color:var(--white);border-radius:12px;padding:40px 32px}
-.login-promo h2{font-size:24px;line-height:1.2;margin-bottom:18px}.login-promo h2 span{color:var(--yellow)}
-@media(max-width:700px){.login-grid{grid-template-columns:1fr;margin-top:20px}.login-promo{order:-1;padding:24px}}
+.auth{max-width:844px;margin:0 auto;padding:32px 20px}
+.auth-muted{color:var(--text-2)}
+.auth-stage{--gap:27px;--move:1s cubic-bezier(.76,0,.24,1);display:grid;grid-template-columns:1fr 1fr;gap:var(--gap);margin-top:32px}
+.auth-card,.auth-promo{border-radius:12px;transition:transform var(--move)}
+.auth-card{display:grid;background:var(--white);border:1px solid var(--border);overflow:hidden}
+.auth-promo{position:relative;z-index:1;display:grid;align-content:start;text-align:center;padding:150px 32px 40px;background:linear-gradient(145deg,#105247,var(--dark-green));color:var(--white);box-shadow:0 24px 50px -20px rgba(6,60,48,.55)}
+.auth-stage.signup .auth-card{transform:translateX(calc(100% + var(--gap)))}
+.auth-stage.signup .auth-promo{transform:translateX(calc(-100% - var(--gap)))}
+
+/* Green panel messages */
+.auth-msg{grid-area:1/1;display:grid;gap:16px;justify-items:center;transition:opacity .5s .5s,transform .8s .4s,visibility 0s .5s}
+.auth-msg[inert]{opacity:0;visibility:hidden;transform:translateX(-60px);transition:opacity .3s,transform .5s,visibility 0s .3s}
+.auth-msg.back[inert]{transform:translateX(60px)}
+.auth-msg h2{font-size:24px;line-height:1.2}.auth-msg h2 span{color:var(--yellow)}
+.auth-msg button{padding:10px 32px;border:1px solid var(--white);border-radius:30px;background:none;color:var(--white);font:700 12px Inter,sans-serif;cursor:pointer}
+.auth-msg button:hover{background:var(--white);color:var(--primary)}
+
+/* Forms share one cell so they can swap in place */
+.auth-form{grid-area:1/1;align-self:start;min-width:0;display:flex;flex-direction:column;gap:14px;padding:28px 32px;transition:visibility 0s .4s}
+.auth-form>*{transition:opacity .55s .5s,transform .8s .5s}
+.auth-form[inert]{visibility:hidden}
+.auth-form[inert]>*{opacity:0;transform:translateY(22px);transition:opacity .25s,transform .4s}
+.auth-form h2{font-size:16px}
+.auth fieldset{border:0;padding:0;min-width:0}
+.auth legend{font-weight:700;margin-bottom:6px}
+.auth-roles label{margin-right:18px}
+.auth-field{display:grid;gap:4px;font-weight:700;align-content:end}
+.auth-field input,.auth-field select{width:100%;min-width:0;padding:9px 10px;border:1px solid transparent;border-radius:6px;background:var(--bg);color:var(--text);font:400 12px Inter,sans-serif}
+.auth-skills{display:grid;gap:4px}.auth-skills>label{font-weight:700}
+.auth-chips{display:flex;flex-wrap:wrap;gap:6px;padding:5px;border:1px solid transparent;border-radius:6px;background:var(--bg);cursor:text}
+.auth-chips:focus-within{border-color:var(--primary)}
+.auth-chips>span{display:flex;align-items:center;gap:4px;padding:3px 6px 3px 10px;border-radius:30px;background:var(--primary);color:var(--white)}
+.auth-chips button{border:0;background:none;color:inherit;font-size:15px;line-height:1;cursor:pointer}
+.auth-chips input:not([type=hidden]){flex:1;min-width:150px;border:0;outline:0;background:none;padding:4px 6px;font:400 12px Inter,sans-serif}
+.auth-options{list-style:none;padding:4px;max-height:170px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;background:var(--white);box-shadow:0 10px 24px -12px rgba(6,60,48,.35)}
+.auth-options li.auth-muted{padding:7px 10px}
+.auth-options button{width:100%;text-align:left;padding:7px 10px;border:0;border-radius:4px;background:none;font:400 12px Inter,sans-serif;cursor:pointer}
+.auth-options button:hover,.auth-options button:focus-visible{background:var(--mint)}
+.auth input[type=checkbox],.auth input[type=radio]{accent-color:var(--primary)}
+.auth-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.auth-note{color:var(--text-2);background:var(--mint);padding:10px 12px;border-radius:6px}
+.auth-error{color:#991B1B}
+.auth-main,.auth-alt{padding:9px;border-radius:4px;font:700 12px Inter,sans-serif;cursor:pointer}
+.auth-main{background:var(--primary);color:var(--white);border:0}
+.auth-main:disabled{opacity:.6;cursor:wait}
+.auth-alt{background:var(--white);color:var(--primary);border:1px solid var(--border-gray)}
+
+/* Freelancer questions slide open */
+.auth-form>.auth-extra{display:grid;grid-template-rows:0fr;margin-top:-14px;transition:grid-template-rows .6s,opacity .55s .5s,transform .8s .5s}
+.auth-extra>fieldset{min-height:0;overflow:hidden;visibility:hidden;opacity:0;padding:0 4px;margin:0 -4px;transition:opacity .3s,visibility .6s}
+.auth-extra>fieldset>*:not(legend){margin-bottom:14px}
+.auth-extra>fieldset>legend{padding-top:14px;font-size:14px}
+.auth-extra>fieldset>:last-child{margin-bottom:0!important}
+.auth-form>.auth-extra.open{grid-template-rows:1fr}
+.auth-extra.open>fieldset{visibility:visible;opacity:1;transition:opacity .5s .2s}
+
+@media(max-width:600px){
+.auth-stage{grid-template-columns:1fr;grid-template-rows:auto 260px}
+.auth-stage.signup .auth-card{transform:translateY(calc(260px + var(--gap)))}
+.auth-promo{transform:none}
+.auth-promo{padding-top:36px}
+.auth-stage.signup .auth-promo{transform:translateY(calc(-100% * var(--ratio,2) - var(--gap)))}
+}
