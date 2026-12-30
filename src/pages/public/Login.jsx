@@ -139,7 +139,7 @@ export default function Login() {
 
             <form className="auth-form" onSubmit={submit} inert={!signup}>
               <h2>Join GigBridge</h2>
-              <p className="auth-muted">Demo only. Accounts are saved in this browser.</p>
+             {/* <p className="auth-muted">Demo only. Accounts are saved in this browser.</p>/*/}
               <RolePicker form="signup" role={signupRole} onChange={setSignupRole} />
               <Field label="Full name" name="name" placeholder="Your name" autoComplete="name" pattern=".*\S.*" />
               <Field label="Email address" name="email" type="email" placeholder="you@example.com" autoComplete="email" />
