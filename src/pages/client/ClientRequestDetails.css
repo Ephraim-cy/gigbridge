@@ -1,0 +1,578 @@
+.request-detail-page {
+  width: 100%;
+}
+
+.rd-mobile-title,
+.rd-mobile-back,
+.rd-contact-mobile {
+  display: none;
+}
+
+.rd-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 358px;
+  gap: 20px;
+  align-items: start;
+}
+
+/* The shared RequestDetails card is unboxed so its heading, badge and
+   three paragraphs sit directly in the main card's layout. */
+.rd-main {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  grid-template-areas:
+    'title title'
+    'badge badge'
+    'freelancer freelancer'
+    'plabel plabel'
+    'details details'
+    'budget deadline'
+    'progress progress'
+    'contact contact';
+  padding: 22px 28px 28px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.rd-details,
+.rd-details > .ui-card {
+  display: contents;
+}
+
+.rd-main .rd-details > .ui-card > h2 {
+  grid-area: title;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.rd-main .rd-details > .ui-card > .ui-badge {
+  grid-area: badge;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 25px;
+  margin-top: 5px;
+  padding: 4px 16px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.rd-main .rd-details > .ui-card > p {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text);
+}
+
+.rd-main .rd-details > .ui-card > p:nth-of-type(1) {
+  grid-area: details;
+  margin-top: 8px;
+  line-height: 19px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.rd-main .rd-details > .ui-card > p:nth-of-type(2) {
+  grid-area: budget;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.rd-main .rd-details > .ui-card > p:nth-of-type(3) {
+  grid-area: deadline;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.rd-freelancer {
+  grid-area: freelancer;
+  margin-top: 28px;
+  min-width: 0;
+}
+
+.rd-freelancer h3,
+.rd-project-label,
+.rd-progress h3,
+.rd-contact h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.rd-project-label {
+  grid-area: plabel;
+  margin-top: 28px;
+}
+
+.rd-person {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 10px;
+  min-width: 0;
+}
+
+.rd-person .ui-avatar {
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rd-person-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rd-person-text b {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.rd-person-text span {
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.rd-progress {
+  grid-area: progress;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-top: 30px;
+}
+
+.rd-progress .ui-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 25px;
+  margin-top: 8px;
+  padding: 4px 14px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.rd-contact {
+  grid-area: contact;
+  margin-top: 14px;
+  min-width: 0;
+}
+
+.rd-contact-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 24px;
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--primary);
+}
+
+.rd-contact-lines span {
+  overflow-wrap: anywhere;
+}
+
+.rd-contact .rd-muted {
+  margin-top: 8px;
+  font-size: 11px;
+  line-height: 17px;
+  color: var(--text-2);
+}
+
+.rd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.rd-contact .rd-actions {
+  margin-top: 18px;
+}
+
+.rd-contact-btn {
+  min-width: 145px;
+}
+
+/* Status history */
+.rd-side {
+  min-width: 0;
+}
+
+.rd-history {
+  min-height: 220px;
+  padding: 22px 24px 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.rd-history h2 {
+  margin: 0 0 20px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.rd-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rd-step {
+  font-size: 11px;
+  font-weight: 400;
+  line-height: 16px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.rd-step.current {
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.rd-step.declined {
+  font-weight: 600;
+  color: #991B1B;
+}
+
+.rd-step.pending {
+  font-weight: 500;
+  color: #9A6A00;
+}
+
+/* Missing request and load failure */
+.rd-recovery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+@media (max-width: 1100px) {
+  .rd-grid {
+    grid-template-columns: minmax(0, 1fr) 254px;
+    gap: 16px;
+  }
+
+  .rd-main {
+    grid-template-columns: 240px minmax(0, 1fr);
+    padding: 20px 24px 24px;
+  }
+}
+
+@media (max-width: 980px) {
+  .rd-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Figma mobile frame: the page header becomes an in-page back title and
+   the single large card splits into the freelancer, project and history cards. */
+@media (max-width: 700px) {
+  .request-detail-page > .ui-head {
+    display: none;
+  }
+
+  .rd-mobile-title {
+    display: block;
+    margin: 0 0 10px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    color: var(--text);
+  }
+
+  .rd-mobile-title a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .rd-mobile-title a span {
+    margin-top: -3px;
+    font-size: 26px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+
+  .rd-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    grid-template-areas:
+      'title title'
+      'badge badge'
+      'freelancer freelancer'
+      'plabel plabel'
+      'desc desc'
+      'budget deadline'
+      'history history'
+      'contact contact'
+      'back back';
+    column-gap: 0;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .rd-main,
+  .rd-side,
+  .rd-details,
+  .rd-details > .ui-card {
+    display: contents;
+  }
+
+  .rd-main .rd-details > .ui-card > h2 {
+    grid-area: title;
+    margin: 0;
+    font-size: 18px;
+    line-height: 25px;
+  }
+
+  .rd-main .rd-details > .ui-card > .ui-badge {
+    grid-area: badge;
+    min-width: 70px;
+    min-height: 24px;
+    margin-top: 9px;
+    padding: 4px 14px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+
+  .rd-main .rd-details > .ui-card > p {
+    font-size: 11px;
+    line-height: 17px;
+  }
+
+  .rd-main .rd-details > .ui-card > p:nth-of-type(1) {
+    grid-area: desc;
+    margin-top: 10px;
+    padding: 13px 16px 7px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-bottom: 0;
+    border-radius: 12px 12px 0 0;
+    color: var(--text-2);
+  }
+
+  .rd-main .rd-details > .ui-card > p:nth-of-type(1)::before {
+    content: 'Description';
+    display: block;
+    margin-bottom: 4px;
+    font-size: 10px;
+    line-height: 14px;
+    color: var(--text-2);
+  }
+
+  .rd-main .rd-details > .ui-card > p:nth-of-type(2),
+  .rd-main .rd-details > .ui-card > p:nth-of-type(3) {
+    align-self: stretch;
+    margin-top: 0;
+    padding-top: 6px;
+    padding-bottom: 14px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+  }
+
+  .rd-main .rd-details > .ui-card > p:nth-of-type(2) {
+    grid-area: budget;
+    padding-right: 6px;
+    padding-left: 16px;
+    border-left: 1px solid var(--border);
+    border-radius: 0 0 0 12px;
+  }
+
+  .rd-main .rd-details > .ui-card > p:nth-of-type(3) {
+    grid-area: deadline;
+    padding-right: 16px;
+    padding-left: 6px;
+    border-right: 1px solid var(--border);
+    border-radius: 0 0 12px 0;
+  }
+
+  .rd-freelancer {
+    grid-area: freelancer;
+    margin-top: 20px;
+    padding: 14px 16px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .rd-freelancer h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .rd-freelancer::before {
+    content: 'Freelancer';
+    display: block;
+    margin-bottom: 12px;
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 14px;
+    color: var(--text-2);
+  }
+
+  .rd-person {
+    gap: 12px;
+    margin-top: 0;
+  }
+
+  .rd-person .ui-avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+  }
+
+  .rd-person-text b {
+    font-size: 12px;
+    line-height: 17px;
+  }
+
+  .rd-person-text span {
+    font-size: 10px;
+    line-height: 15px;
+  }
+
+  .rd-project-label,
+  .rd-contact h3,
+  .rd-history h2 {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  .rd-project-label {
+    grid-area: plabel;
+    margin-top: 24px;
+  }
+
+  /* The status is already shown under the title on mobile. */
+  .rd-progress {
+    display: none;
+  }
+
+  .rd-contact {
+    grid-area: contact;
+    margin-top: 24px;
+  }
+
+  .rd-contact-desktop {
+    display: none;
+  }
+
+  .rd-contact-mobile {
+    display: inline;
+  }
+
+  .rd-contact-lines {
+    flex-direction: column;
+    gap: 0;
+    margin-top: 8px;
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 17px;
+    color: var(--text-2);
+  }
+
+  .rd-contact .rd-actions {
+    display: none;
+  }
+
+  .rd-history {
+    grid-area: history;
+    min-height: 0;
+    margin-top: 24px;
+    padding: 16px 16px 18px;
+    background: var(--mint);
+    border: 0;
+    border-radius: 12px;
+  }
+
+  .rd-history h2 {
+    margin: 0 0 12px;
+  }
+
+  .rd-timeline {
+    gap: 4px;
+  }
+
+  .rd-step,
+  .rd-step.current,
+  .rd-step.pending {
+    font-weight: 400;
+    color: var(--text-2);
+  }
+
+  .rd-history .rd-step:first-child {
+    font-weight: 600;
+    color: var(--primary);
+  }
+
+  .rd-history .rd-step:first-child::before {
+    content: '';
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 8px;
+    border-radius: 50%;
+    background: var(--primary);
+    vertical-align: 1px;
+  }
+
+  .rd-mobile-back {
+    grid-area: back;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 0 18px;
+    background: var(--white);
+    border: 1px solid var(--primary);
+    border-radius: 10px;
+    color: var(--primary);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+  .rd-mobile-back:hover {
+    background: var(--mint);
+  }
+}

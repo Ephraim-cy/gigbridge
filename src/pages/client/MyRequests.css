@@ -1,0 +1,397 @@
+.requests-page {
+  width: 100%;
+}
+
+.requests-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.requests-error .ui-message {
+  flex: 1 1 240px;
+}
+
+/* Summary tiles */
+.req-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.req-stat {
+  min-width: 0;
+}
+
+.req-stat .ui-card {
+  height: 100%;
+}
+
+.req-stat .ui-stat {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-height: 88px;
+  padding: 14px 16px;
+  border-radius: 12px;
+}
+
+.req-stat:nth-child(odd) .ui-stat {
+  background: var(--mint);
+}
+
+.req-stat .ui-stat span {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 16px;
+  color: var(--text-2);
+}
+
+.req-stat .ui-stat b {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 30px;
+  color: var(--text);
+}
+
+/* Requests panel */
+.req-panel {
+  padding: 24px;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.req-panel-head h2 {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--text);
+}
+
+.req-panel-head p {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--text-2);
+}
+
+.req-tabs {
+  margin-top: 16px;
+}
+
+.req-tabs .ui-tags {
+  gap: 10px;
+}
+
+.req-tabs .ui-tab {
+  min-width: 90px;
+  min-height: 26px;
+  padding: 4px 16px;
+  font-size: 11px;
+  line-height: 18px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.req-tabs .ui-tab:hover {
+  background: var(--mint);
+  color: var(--primary);
+}
+
+.req-tabs .ui-tab[aria-pressed='true']:hover {
+  background: var(--primary);
+  color: var(--white);
+}
+
+/* Each shared RequestCard becomes one row inside the panel */
+.req-list {
+  margin-top: 16px;
+}
+
+.req-list .ui-card {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 402px) auto minmax(90px, 1fr) auto;
+  grid-template-areas: 'avatar info badge price link';
+  align-items: center;
+  column-gap: 16px;
+  min-height: 100px;
+  padding: 20px 0;
+  border: 0;
+  border-bottom: 1px solid var(--border-gray);
+  border-radius: 0;
+  background: transparent;
+}
+
+.req-list .ui-avatar {
+  grid-area: avatar;
+  width: 42px;
+  height: 42px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.req-list .ui-grow {
+  grid-area: info;
+  min-width: 0;
+}
+
+.req-list .ui-grow b {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.req-list .ui-grow .ui-muted {
+  margin-top: 2px;
+  font-size: 11px;
+  line-height: 16px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+
+.req-list .ui-badge {
+  grid-area: badge;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 78px;
+  min-height: 26px;
+  padding: 4px 14px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.req-list > .ui-card > b {
+  grid-area: price;
+  justify-self: center;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.req-list > .ui-card > a {
+  grid-area: link;
+  justify-self: end;
+  min-width: 0;
+  text-align: right;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--primary);
+  white-space: nowrap;
+}
+
+.req-list > .ui-card > a:hover {
+  text-decoration: underline;
+}
+
+/* Empty and filtered-empty states */
+.req-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 32px 0 12px;
+}
+
+.req-empty .ui-empty {
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+}
+
+.req-empty .ui-btn {
+  min-width: 160px;
+}
+
+@media (max-width: 900px) {
+  .req-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Tablet/mobile handoff at the shared shell's 700px breakpoint.
+   Figma mobile: one summary card with four centred columns, then a
+   borderless list of separate request cards with no avatar or budget. */
+@media (max-width: 700px) {
+  .requests-page .ui-head {
+    margin-bottom: 16px;
+  }
+
+  .requests-page .ui-head h1 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .requests-page .ui-head p {
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 16px;
+  }
+
+  .req-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin-bottom: 24px;
+    padding: 0;
+    overflow: hidden;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  /* The mobile frame shows Total, Pending, Accepted and Completed only. */
+  .req-stat:nth-child(4) {
+    display: none;
+  }
+
+  .req-stat .ui-card,
+  .req-stat:nth-child(odd) .ui-stat {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+  }
+
+  .req-stat .ui-stat {
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    min-height: 66px;
+    padding: 10px 4px;
+    text-align: center;
+  }
+
+  .req-stat .ui-stat b {
+    order: -1;
+    font-size: 18px;
+    line-height: 22px;
+  }
+
+  .req-stat .ui-stat span {
+    font-size: 10px;
+    line-height: 13px;
+  }
+
+  .req-panel {
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .req-panel-head h2 {
+    font-size: 16px;
+    line-height: 22px;
+  }
+
+  .req-panel-head p {
+    display: none;
+  }
+
+  .req-tabs {
+    margin-top: 12px;
+  }
+
+  .req-tabs .ui-tags {
+    flex-wrap: nowrap;
+    gap: 6px;
+    padding: 1px 0 2px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .req-tabs .ui-tags::-webkit-scrollbar {
+    display: none;
+  }
+
+  .req-tabs .ui-tab {
+    flex: 0 0 auto;
+    min-width: 0;
+    min-height: 28px;
+    padding: 5px 12px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+
+  .req-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .req-list .ui-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      'info info'
+      'badge link';
+    align-items: center;
+    column-gap: 8px;
+    row-gap: 10px;
+    min-height: 0;
+    padding: 15px 16px 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .req-list .ui-avatar {
+    display: none;
+  }
+
+  .req-list .ui-grow {
+    grid-area: info;
+  }
+
+  .req-list .ui-grow b {
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 17px;
+  }
+
+  .req-list .ui-grow .ui-muted {
+    margin-top: 4px;
+    font-size: 11px;
+    line-height: 15px;
+  }
+
+  .req-list .ui-badge {
+    grid-area: badge;
+    justify-self: start;
+    min-width: 64px;
+    min-height: 25px;
+    padding: 4px 12px;
+    font-size: 10px;
+    line-height: 16px;
+  }
+
+  .req-list > .ui-card > b {
+    display: none;
+  }
+
+  .req-list > .ui-card > a {
+    grid-area: link;
+    justify-self: end;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 16px;
+  }
+
+  .req-empty {
+    padding: 26px 0 8px;
+  }
+}
