@@ -1,7 +1,7 @@
 // Edit this file to change the cards on the landing page.
 // photo: import a picture and set it here. Without one, the card shows initials.
 const tarigPhoto = new URL('../portfolio/assets/tarig-profile.jpg', import.meta.url).href
-const TARIG_HIRE = '/login?mode=up&role=client&next=%2Fclient%2Fhome%3Ffreelancer%3Dtarig-abdullah%26booking%3D1'
+const TARIG_HIRE = '/login?mode=up&role=client&next=%2Fclient%2Fbooking%2Ff7'
 const JOIN = '/login?mode=up'
 
 export const CREATIVES = [
