@@ -1,0 +1,27 @@
+.request-page { min-width: 0; overflow-wrap: anywhere; }
+.request-back { display: inline-block; margin-bottom: 12px; color: var(--primary); }
+
+.request-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin-top: 20px;
+}
+
+.request-main { display: grid; gap: 16px; min-width: 0; }
+.request-side { display: grid; gap: 16px; }
+.request-side h2 { margin: 0 0 12px; font-size: 16px; }
+.request-side p { margin: 4px 0; color: var(--text-2); }
+.request-person { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.request-side a { color: var(--primary); font-weight: 600; }
+
+/* Tablet: narrow status history column */
+@media (max-width: 1024px) {
+  .request-layout { grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; }
+}
+
+/* Mobile: one column */
+@media (max-width: 700px) {
+  .request-layout { grid-template-columns: minmax(0, 1fr); }
+}
