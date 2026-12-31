@@ -1,0 +1,20 @@
+.client-settings { min-width: 0; overflow-wrap: anywhere; }
+
+.settings-head { display: flex; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.settings-who { display: grid; flex: 1; min-width: 0; }
+.settings-who span { color: var(--text-2); font-size: 14px; }
+
+.settings-rows { display: grid; gap: 16px; }
+.settings-form { display: grid; gap: 16px; max-width: 480px; }
+.settings-actions { display: flex; gap: 12px; }
+
+.settings-edit-bottom { display: none; }
+
+/* Mobile: tinted profile block, Edit profile under the rows */
+@media (max-width: 700px) {
+  .settings-head { gap: 12px; margin-bottom: 16px; padding: 16px; border-radius: 12px; background: var(--bg); }
+  .settings-edit-top { display: none; }
+  .settings-edit-bottom { display: block; }
+  .settings-edit-bottom button, .settings-actions button { width: 100%; min-height: 44px; }
+  .settings-actions { flex-direction: column; }
+}

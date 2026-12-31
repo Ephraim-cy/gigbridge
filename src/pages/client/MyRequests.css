@@ -1,0 +1,28 @@
+.my-requests { min-width: 0; }
+
+.my-requests-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.my-requests-tabs { max-width: 100%; overflow-x: auto; margin-bottom: 16px; }
+.my-requests-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+
+.my-requests-heading { margin: 0 0 12px; font-size: 18px; }
+
+/* Mobile: the four counts share one card, as in the Figma frame */
+@media (max-width: 700px) {
+  .my-requests-stats {
+    gap: 0;
+    margin: 16px 0;
+    padding: 8px 4px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+    font-size: 12px;
+  }
+  .my-requests-stats > * { border: 0; background: transparent; padding: 4px; min-width: 0; }
+}
