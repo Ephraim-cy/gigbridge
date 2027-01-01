@@ -59,7 +59,11 @@ export default function ClientSettings() {
   return (
     <div className="client-settings">
       <PageHeader title="Account Settings" subtitle="Manage your client profile and preferences" />
-      {notice && <Message {...notice} />}
+            {notice && (
+        <div className="settings-notice">
+          <Message {...notice} />
+        </div>
+      )}
 
       <Card>
         <div className="settings-head">

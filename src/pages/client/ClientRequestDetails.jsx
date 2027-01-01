@@ -24,11 +24,15 @@ export default function ClientRequestDetails() {
   const [request, setRequest] = useState()
   const [freelancer, setFreelancer] = useState(null)
 
-  useEffect(() => {
+    useEffect(() => {
     getRequestById(id)
-      .then(async (r) => {
+      .then((r) => {
         setRequest(r ?? null)
-        if (r) setFreelancer((await getFreelancerById(r.freelancerId)) ?? null)
+        if (r) {
+          getFreelancerById(r.freelancerId)
+            .then((f) => setFreelancer(f ?? null))
+            .catch(() => setFreelancer(null))
+        }
       })
       .catch(() => setRequest(null))
   }, [id])
