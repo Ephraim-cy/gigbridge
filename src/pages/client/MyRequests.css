@@ -26,3 +26,5 @@
   }
   .my-requests-stats > * { border: 0; background: transparent; padding: 4px; min-width: 0; }
 }
+.my-requests-tabs > * { flex-wrap: nowrap; width: max-content; }
+.my-requests-tabs button { white-space: nowrap; flex-shrink: 0; }

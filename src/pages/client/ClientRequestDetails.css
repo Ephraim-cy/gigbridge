@@ -14,7 +14,7 @@
 .request-side h2 { margin: 0 0 12px; font-size: 16px; }
 .request-side p { margin: 4px 0; color: var(--text-2); }
 .request-person { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-.request-side a { color: var(--primary); font-weight: 600; }
+.request-main a { color: var(--primary); font-weight: 600; }
 
 /* Tablet: narrow status history column */
 @media (max-width: 1024px) {
