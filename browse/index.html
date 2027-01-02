@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GigBridge - Browse Freelancers</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span class="brand-name">GigBridge</span>
+      </a>
+      <p class="header-tag">Find the right talent for your next project</p>
+    </div>
+  </header>
+
+  <main class="container page">
+    <div class="page-head">
+      <p class="eyebrow">Browse</p>
+      <h1>Browse freelancers</h1>
+      <p class="page-sub">Search by name, explore categories, and filter by specialty, location, and budget.</p>
+    </div>
+
+    <section class="toolbar" aria-label="Search and sort">
+      <label class="search-wrap" for="searchInput">
+        <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search by name, skill, or service..." autocomplete="off">
+      </label>
+      <div class="sort-wrap">
+        <label class="sort-label" for="sortSelect">Sort by</label>
+        <select id="sortSelect" class="select">
+          <option value="recommended">Recommended</option>
+          <option value="price-low">Price: Low to High</option>
+          <option value="price-high">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+          <option value="name">Name: A to Z</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="categories" aria-label="Category listing">
+      <div class="section-label-row">
+        <h2 class="section-label">Categories</h2>
+        <span class="section-hint">Pick a category to narrow your search</span>
+      </div>
+      <div id="categoryList" class="category-list" role="list">
+        <!-- categories rendered by JS -->
+      </div>
+    </section>
+
+    <div class="content-layout">
+      <aside class="filters" aria-label="Filters">
+        <div class="filters-head">
+          <h2>Filters</h2>
+          <button id="clearFilters" type="button" class="clear-btn">Clear all</button>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="specialtyFilter">Specialty</label>
+          <select id="specialtyFilter" class="select">
+            <option value="all">All specialties</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="locationFilter">Location</label>
+          <select id="locationFilter" class="select">
+            <option value="all">All locations</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label" for="budgetFilter">Budget (starting price)</label>
+          <select id="budgetFilter" class="select">
+            <option value="all">Any budget</option>
+            <option value="0-2000">Under ETB 2,000</option>
+            <option value="2000-4000">ETB 2,000 - 4,000</option>
+            <option value="4000-8000">ETB 4,000 - 8,000</option>
+            <option value="8000+">ETB 8,000+</option>
+          </select>
+        </div>
+
+        <div class="filter-note">
+          <span class="filter-note-dot" aria-hidden="true"></span>
+          <p>Showing freelancers available for hire across Ethiopia.</p>
+        </div>
+      </aside>
+
+      <section class="results" aria-label="Freelancer results">
+        <div class="results-head">
+          <div>
+            <h2 class="results-title">Freelancers</h2>
+            <p id="resultsCount" class="results-count" aria-live="polite">0 freelancers</p>
+          </div>
+        </div>
+
+        <div id="freelancerGrid" class="cards-grid">
+          <!-- freelancer cards rendered by JS -->
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-icon" aria-hidden="true">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+              <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+              <path d="M20 20l-3.5-3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>No freelancers found</h3>
+          <p>Try adjusting your search, category, or filters to see more results.</p>
+          <button id="emptyClear" type="button" class="btn-primary">Clear filters</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">GigBridge</span>
+      <span class="footer-copy">&copy; 2026 GigBridge. Connecting talent with opportunity.</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
